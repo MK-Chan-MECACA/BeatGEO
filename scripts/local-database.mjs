@@ -27,7 +27,7 @@ export function embeddedSettings(root, env) {
 		url.username !== "beatgeo" || !url.password || url.search || url.hash)
 		throw new Error("Embedded storage requires a dedicated local BeatGEO configuration.");
 	return {
-		databaseDir: path.join(root, ".beat-geo/postgres"),
+		databaseDir: path.join(env.BEAT_GEO_DATA_DIR || path.join(root, ".beat-geo"), "postgres"),
 		port: Number(url.port), user: "beatgeo", password: decodeURIComponent(url.password),
 		persistent: true, authMethod: "scram-sha-256", createPostgresUser: false,
 		initdbFlags: ["--encoding=UTF8", "--locale=C"],

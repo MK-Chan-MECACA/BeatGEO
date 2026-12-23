@@ -98,7 +98,10 @@ try {
 		console.log(error.message?.startsWith("[BROWSER_VERSION_MISMATCH]") ? error.message : "Chrome is not connected yet. Load .beat-geo/extension at chrome://extensions, then sign in to ChatGPT in that Chrome profile.");
 	}
 	// Started directly rather than through `pnpm --filter … exec`, which reports a stopped child as a failure.
-	start(process.execPath, ["node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", app.port || "3140", "--strictPort"], path.join(root, "apps/web"));
+	const web = process.env.BEAT_GEO_WEB_BUILD
+		? ["scripts/start.mjs"]
+		: ["node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", app.port || "3140", "--strictPort"];
+	start(process.execPath, web, path.join(root, "apps/web"));
 	// One process (tsx loaded in place, not its CLI wrapper), so stop() waits for the worker's
 	// own graceful shutdown before stopping the database.
 	start(process.execPath, ["--import", "tsx", "src/index.ts"], path.join(root, "apps/worker"));
