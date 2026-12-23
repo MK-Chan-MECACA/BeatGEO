@@ -93,3 +93,6 @@ apps/web/storybook-static/
 .open-profound/
 
 .beatgeo/
+
+# hosted database snapshots, collected by the site backup
+/data/
