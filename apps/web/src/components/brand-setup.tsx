@@ -297,16 +297,16 @@ function BrowserStep({
 			</div>
 			<p role="status">
 				{!browser?.online
-					? t("Browser service offline")
+					? t("Chrome is not connected")
 					: browser.profiles.length
 						? t("{count} Chrome profiles connected", { count: browser.profiles.length })
 						: t("Waiting for the Chrome extension")}
 			</p>
 			{!browser?.online && (
 				<p className="text-sm text-muted-foreground">
-					{t("Start the local app with ")}
-					<code>pnpm local:start</code>
-					{t(". The browser component is included.")}
+					{t(
+						"ChatGPT checks need a signed-in Chrome linked to this app's server. SEO tools and question research work without it.",
+					)}
 				</p>
 			)}
 			{browser?.online && browser.profiles.length === 0 && (
