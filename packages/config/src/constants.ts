@@ -6,7 +6,7 @@
  * Default branding values
  * These are used when environment variables are not set
  */
-export const DEFAULT_APP_NAME = "BeatGEO";
+export const DEFAULT_APP_NAME = "MarTech MY";
 export const DEFAULT_APP_ICON = "/icons/beatgeo-icon.svg";
 export const DEFAULT_APP_URL = "http://localhost:3000/";
 
@@ -20,9 +20,9 @@ export const PROVIDERS_DOCS_URL = "https://github.com/BeatAPI/BeatGEO/blob/main/
 /**
  * BeatGEO brand constants — used for icon generation, manifest, and the brand kit.
  */
-export const BEAT_GEO_BRAND_COLOR = "#2563eb"; // blue-600
+export const BEAT_GEO_BRAND_COLOR = "#F04B29";
 export const BEAT_GEO_BRAND_FONT = "Geist Sans";
-export const BEAT_GEO_THEME_COLOR = "#2563eb";
+export const BEAT_GEO_THEME_COLOR = "#F04B29";
 export const BEAT_GEO_BACKGROUND_COLOR = "#ffffff";
 
 /**

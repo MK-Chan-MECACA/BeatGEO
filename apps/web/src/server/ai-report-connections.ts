@@ -53,9 +53,9 @@ export async function reportBrowserRequest(data: { source: string; property: str
 			body: JSON.stringify(data),
 		});
 	} catch {
-		throw new Error("Browser service unavailable. Start BeatGEO locally, then check again.");
+		throw new Error("Browser service unavailable. Start MarTech MY locally, then check again.");
 	}
-	if (response.status === 404) throw new Error("Restart BeatGEO to enable report connections.");
+	if (response.status === 404) throw new Error("Restart MarTech MY to enable report connections.");
 	if (response.status === 409) throw new Error("The browser is busy. Retry after the current operation finishes.");
 	const result = await response.json();
 	if (!response.ok)

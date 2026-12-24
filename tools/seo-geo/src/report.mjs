@@ -189,7 +189,7 @@ function buildDoc(summary, actions, lang) {
   if (summary.schema === 'beat-geo/ga-summary@1') return gaReportBlocks(summary, lang, { standalone: true });
   const t = T[lang] || T.en;
   const kind = (k) => (lang === 'zh' ? KIND_ZH[k] ?? k : k);
-  const blocks = [{ t: 'h1', text: summary.seo ? (lang === 'zh' ? 'BeatGEO · SEO & GEO 综合报告' : 'BeatGEO · SEO & GEO report') : t.title }];
+  const blocks = [{ t: 'h1', text: summary.seo ? (lang === 'zh' ? 'MarTech MY · SEO & GEO 综合报告' : 'MarTech MY · SEO & GEO report') : t.title }];
   const isDemo = (summary.sources || []).includes('demo');
   if (isDemo) blocks.push({ t: 'note', text: t.demoBanner });
   if (summary.domainMatchingOnly) blocks.push({ t: 'note', text: lang === 'zh'

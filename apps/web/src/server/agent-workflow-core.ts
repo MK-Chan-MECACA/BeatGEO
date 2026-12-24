@@ -201,7 +201,7 @@ export async function startAgentCollection(
 			if (questions.length !== promptIds.length)
 				throw new ApiError(400, "Invalid questions", "Select enabled questions belonging to this brand.");
 			if ((await readRuntimeHealth()).worker !== "ready")
-				throw new ApiError(400, "Worker offline", "Start the BeatGEO worker before collecting.");
+				throw new ApiError(400, "Worker offline", "Start the MarTech MY worker before collecting.");
 			const boss = await getBoss();
 			const jobs: Array<{ promptId: string; jobId: string | null | undefined }> = [];
 			for (const question of questions)

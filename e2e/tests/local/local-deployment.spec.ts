@@ -1,7 +1,7 @@
 /**
  * The local workspace: single-user by design, with no sign-in form, no signup,
  * no team invitations and no billing. It ships the full report generator and
- * the stock BeatGEO branding.
+ * the MarTech MY branding.
  */
 import { expect, test } from "../../test";
 import { brandUrl, organizationUrl } from "../../fixtures";
@@ -34,21 +34,20 @@ test.describe("Local features", () => {
     await expect(page.getByRole("button", { name: /invite member/i })).toHaveCount(0);
   });
 
-  test("stock BeatGEO branding is used", async ({ page }) => {
+  test("MarTech MY branding is used", async ({ page }) => {
     await page.goto(`${brandUrl()}`);
 
-    // The BeatGEO wordmark.
-    await expect(page.getByText("BeatGEO", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
-    // The version and project links.
-    await expect(page.locator('a[href="https://github.com/BeatAPI/BeatGEO"]').first()).toBeVisible();
+    // The MarTech MY wordmark.
+    await expect(page.getByText("MarTech MY", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('a[href="https://github.com/BeatAPI/BeatGEO"]')).toHaveCount(0);
   });
 
-  test("the web manifest carries the BeatGEO icons", async ({ request }) => {
+  test("the web manifest carries the MarTech MY icons", async ({ request }) => {
     const response = await request.get("/api/manifest");
     expect(response.status()).toBe(200);
 
     const manifest = (await response.json()) as { short_name: string; icons: { src: string }[] };
-    expect(manifest.short_name).toBe("BeatGEO");
+    expect(manifest.short_name).toBe("MarTech MY");
     expect(manifest.icons.some((icon) => icon.src.startsWith("/icons/beatgeo-icon"))).toBe(true);
   });
 

@@ -217,5 +217,5 @@ export async function createWorkbench({dataDir=path.join(root,'runs','workbench'
 export async function startWorkbench({port=4317,...options}={}) {
   if(!Number.isInteger(port)||port<0||port>65535)throw new Error('Invalid port.');
   const app=await createWorkbench(options);await new Promise((resolve,reject)=>{app.server.once('error',reject);app.server.listen(port,'127.0.0.1',resolve);});
-  console.log(`BeatGEO 工作台：http://127.0.0.1:${app.server.address().port}\n仅本机访问；打开页面不会调用收费接口。`);return app;
+  console.log(`MarTech MY 工作台：http://127.0.0.1:${app.server.address().port}\n仅本机访问；打开页面不会调用收费接口。`);return app;
 }

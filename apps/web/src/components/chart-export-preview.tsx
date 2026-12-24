@@ -96,10 +96,10 @@ export function ChartExportPreview({
 			<div className="flex-1 flex items-center justify-between px-10 min-h-0">
 				<div className="flex items-center gap-3">
 					<img
-						src="/icons/beatgeo-mark.png"
+						src="/icons/beatgeo-mark.png?v=martech"
 						alt={`${name} logo`}
 						style={{ width: 28, height: 28 }}
-						className="object-contain beat-logo-mark"
+						className="object-contain"
 						crossOrigin="anonymous"
 					/>
 					<span className="font-semibold tracking-tight text-foreground" style={{ fontSize: 24 }}>
@@ -107,7 +107,7 @@ export function ChartExportPreview({
 					</span>
 				</div>
 				<span style={{ fontSize: 18 }} className="text-muted-foreground font-medium">
-					github.com/BeatAPI/BeatGEO
+					martech.com.my
 				</span>
 			</div>
 		</div>

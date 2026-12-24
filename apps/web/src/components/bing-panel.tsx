@@ -89,7 +89,7 @@ function BingSettingsForm({
 					onChange={(e) => setApiKey(e.target.value)}
 				/>
 				<p className="text-xs text-muted-foreground">
-					{t("BeatGEO calls read-only Get* endpoints only and never submits URLs.")}
+					{t("MarTech MY calls read-only Get* endpoints only and never submits URLs.")}
 				</p>
 			</div>
 			<div className="space-y-1.5">

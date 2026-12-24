@@ -99,7 +99,7 @@ export const getOpportunities = defineTool({
 	name: "get_opportunities",
 	title: "Get the latest opportunities report",
 	description:
-		"The most recent stored opportunities report for a brand: what to write, what to fix, and the risks BeatGEO found. `status` says whether a saved report exists. This read never generates reports or spends provider budget.",
+		"The most recent stored opportunities report for a brand: what to write, what to fix, and the risks MarTech MY found. `status` says whether a saved report exists. This read never generates reports or spends provider budget.",
 	scopes: ["read"],
 	readOnly: true,
 	input: { brandId: brandIdArg },

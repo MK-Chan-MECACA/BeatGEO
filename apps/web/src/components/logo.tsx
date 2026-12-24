@@ -14,7 +14,7 @@ export function Logo({ className, iconClassName, textClassName, ...props }: Logo
 	const branding = context.clientConfig?.branding;
 	const name = branding?.name || DEFAULT_APP_NAME;
 	const customIcon = branding?.icon && branding.icon !== DEFAULT_APP_ICON;
-	const icon = customIcon ? branding.icon : "/icons/beatgeo-product.png";
+	const icon = customIcon ? branding.icon : "/icons/beatgeo-product.png?v=martech";
 	return (
 		<div {...props} className={cn("flex items-center gap-2.5", className)}>
 			<img

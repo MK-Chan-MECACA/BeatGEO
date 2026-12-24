@@ -967,7 +967,7 @@ function CallToActionPage({ branding }: { branding?: ClientConfig["branding"] })
 					</h2>
 					<p className="text-slate-600 dark:text-muted-foreground print:text-slate-600 text-base mb-8">
 						{t("Take your brand's AI presence to the next level with {product}", {
-							product: branding?.name || "BeatGEO",
+							product: branding?.name || "MarTech MY",
 						})}
 					</p>
 
@@ -1009,11 +1009,11 @@ function CallToActionPage({ branding }: { branding?: ClientConfig["branding"] })
 
 					<div className="pt-6 border-t border-blue-200 dark:border-blue-900 print:border-blue-200">
 						<p className="text-slate-800 dark:text-foreground print:text-slate-800 font-medium mb-2">
-							{t("Get started with {product} today", { product: branding?.name || "BeatGEO" })}
+							{t("Get started with {product} today", { product: branding?.name || "MarTech MY" })}
 						</p>
 						<p className="text-slate-600 dark:text-muted-foreground print:text-slate-600 text-sm text-balance">
 							{t("Visit {url} to learn more about our AI visibility platform and services.", {
-								url: branding?.url || "github.com/BeatAPI/BeatGEO",
+								url: branding?.parentUrl || "martech.com.my",
 							})}
 						</p>
 					</div>
@@ -1162,7 +1162,7 @@ function PageFooter({ branding }: { branding?: ClientConfig["branding"] }) {
 				iconClassName="!size-3"
 				textClassName="text-[10px] font-medium text-slate-400 dark:text-muted-foreground print:text-slate-400"
 			/>
-			<span>{branding?.url || "github.com/BeatAPI/BeatGEO"}</span>
+			<span>{branding?.parentUrl || "martech.com.my"}</span>
 		</div>
 	);
 }

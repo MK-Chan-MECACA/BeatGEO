@@ -10,12 +10,12 @@ import { type McpTool, toolsFor } from "./tools";
 
 export const MCP_SERVER_INFO = {
 	name: "beatgeo",
-	title: "BeatGEO AI visibility",
+	title: "MarTech MY AI visibility",
 	version: __APP_VERSION__,
 } as const;
 
 const INSTRUCTIONS = [
-	"BeatGEO tracks how AI models — ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews — mention and cite brands.",
+	"MarTech MY tracks how AI models — ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews — mention and cite brands.",
 	"",
 	"Start with list_brands to find a brand id; every other brand tool takes one.",
 	"On local instances, create_brand accepts a website and an existing organization id. It starts paused.",

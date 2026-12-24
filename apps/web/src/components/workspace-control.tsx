@@ -51,7 +51,7 @@ export function WorkspaceControl({ brandId }: { brandId: string }) {
 			</div>
 			<p className="text-xs text-muted-foreground">
 				{t("Agents and this page share the same settings and history.")}{" "}
-				{t("One-shot collections do not enable monitoring. Keep BeatGEO and Chrome online for scheduled work.")}
+				{t("One-shot collections do not enable monitoring. Keep MarTech MY and Chrome online for scheduled work.")}
 			</p>
 			<div className="flex flex-wrap items-center gap-2">
 				<label className="text-sm text-muted-foreground">

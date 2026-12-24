@@ -38,7 +38,7 @@ function resumeGoogleCallback(): Response {
 	const script = "location.replace(location.href)";
 	const hash = createHash("sha256").update(script).digest("base64");
 	return new Response(
-		`<!doctype html><html lang="en"><title>BeatGEO</title><p>Completing your Google connection…</p><script>${script}</script></html>`,
+		`<!doctype html><html lang="en"><title>MarTech MY</title><p>Completing your Google connection…</p><script>${script}</script></html>`,
 		{
 			headers: {
 				"Content-Type": "text/html; charset=utf-8",
@@ -150,7 +150,7 @@ export async function handleLocalWorkspaceRequest(request: Request, options: Loc
 	if (isUntrustedWrite(request)) return refusal("Local writes require a same-origin browser request.");
 	if (request.headers.has("cookie") && (await options.getSession(request.headers))) return options.next(request);
 	if (!canBootstrapLocalSession(request, pathname))
-		return refusal("BeatGEO is running. Open this address in your browser to use the workspace.", 401);
+		return refusal("MarTech MY is running. Open this address in your browser to use the workspace.", 401);
 	const bootstrap = await options.bootstrap(request.headers);
 	if (!bootstrap.ok)
 		return refusal("The local workspace could not be opened. Check its database and configuration.", 503);

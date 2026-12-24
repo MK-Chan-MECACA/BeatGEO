@@ -80,7 +80,7 @@ function AuthorizePage() {
 
 	if (!client) {
 		return (
-			<FullPageCard title={t("Connect to BeatGEO")} subtitle={t("This client isn't registered with this instance.")}>
+			<FullPageCard title={t("Connect to MarTech MY")} subtitle={t("This client isn't registered with this instance.")}>
 				<Alert variant="destructive">
 					<AlertDescription>
 						{t("Continuing will not work — start the connection from your MCP client again.")}
@@ -91,7 +91,10 @@ function AuthorizePage() {
 	}
 
 	return (
-		<FullPageCard title={t("Connect to BeatGEO")} subtitle={`${label} is asking to read and manage your BeatGEO data.`}>
+		<FullPageCard
+			title={t("Connect to MarTech MY")}
+			subtitle={`${label} is asking to read and manage your MarTech MY data.`}
+		>
 			<div className="w-full space-y-4">
 				{error && (
 					<Alert variant="destructive">
@@ -122,7 +125,7 @@ function AuthorizePage() {
 					<Alert>
 						<AlertDescription>
 							{t(
-								"This client runs on your computer, so BeatGEO can't tell which program is asking. Continue only if you just started this from a client you trust.",
+								"This client runs on your computer, so MarTech MY can't tell which program is asking. Continue only if you just started this from a client you trust.",
 							)}
 						</AlertDescription>
 					</Alert>

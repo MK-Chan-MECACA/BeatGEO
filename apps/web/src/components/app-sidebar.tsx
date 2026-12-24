@@ -34,7 +34,6 @@ import {
 } from "@workspace/ui/components/sidebar";
 import { FormSelect } from "@/components/form-select";
 import { Logo } from "@/components/logo";
-import { NavAppInfo } from "@/components/nav-app-info";
 import { type NavGroup, type NavItem, NavMain } from "@/components/nav-main";
 import { useLooseRouteContext } from "@/hooks/use-route-context";
 import { useT } from "@/lib/i18n";
@@ -222,7 +221,6 @@ export function AppSidebar({ organization, brand }: AppSidebarProps) {
 			</SidebarContent>
 			<SidebarFooter>
 				{Boolean(context.canManageConnections) && <SidebarRuntimeStrip organization={organization} brand={current} />}
-				<NavAppInfo />
 			</SidebarFooter>
 		</Sidebar>
 	);

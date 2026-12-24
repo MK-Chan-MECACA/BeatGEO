@@ -128,7 +128,7 @@ export async function collectSeo(plan, { apiKey, budgetUsd, maxRequests=50, fetc
   return snapshot;
 }
 export function normalizeSeoSnapshot(raw) {
-  if(raw?.schema!==SEO_SCHEMA || !Array.isArray(raw.records) || raw.records.length>1200) throw new Error('Expected a BeatGEO SEO snapshot.');
+  if(raw?.schema!==SEO_SCHEMA || !Array.isArray(raw.records) || raw.records.length>1200) throw new Error('Expected a MarTech MY SEO snapshot.');
   const site=seoDomain(raw.site), seen=new Set();
   const records=raw.records.map(r=>{
     const input=seoInput(r.tool,r.input), id=hash([r.tool,input]);

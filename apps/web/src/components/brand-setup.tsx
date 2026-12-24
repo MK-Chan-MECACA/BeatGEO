@@ -255,7 +255,7 @@ export function BrandSetup({
 									{t("Run ")}
 									<code>pnpm local:start</code>
 									{t(
-										" again from this repository. Your data is retained. For the default installation, stop BeatGEO and back up .beat-geo/postgres, .beat-geo/database.json and your .env configuration together. Never delete them to restart.",
+										" again from this repository. Your data is retained. For the default installation, stop MarTech MY and back up .beat-geo/postgres, .beat-geo/database.json and your .env configuration together. Never delete them to restart.",
 									)}
 								</p>
 							</details>

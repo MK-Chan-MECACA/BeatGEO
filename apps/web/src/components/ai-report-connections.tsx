@@ -53,7 +53,7 @@ export function AiReportConnections({ brandId, onSynced }: { brandId: string; on
 				<p className="font-medium">{t("Connect → Choose website → Sync AI data")}</p>
 				<p className="text-muted-foreground">
 					{t(
-						"AI reports are read from your signed-in Chrome through BeatBrowser. Keep Chrome and BeatGEO open. Connecting does not start question monitoring.",
+						"AI reports are read from your signed-in Chrome through BeatBrowser. Keep Chrome and MarTech MY open. Connecting does not start question monitoring.",
 					)}
 				</p>
 				<p className="text-muted-foreground">

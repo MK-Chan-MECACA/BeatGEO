@@ -191,9 +191,6 @@
 .beat-workspace [data-slot="table-container"] {
 	background: var(--card);
 }
-.beat-logo-mark {
-	filter: invert(1) hue-rotate(180deg);
-}
 .beat-section-tabs [data-slot="tabs-trigger"] {
 	border: 0;
 	border-radius: 0;
@@ -216,9 +213,6 @@
 @media print {
 	.beat-code-texture {
 		display: none;
-	}
-	.beat-logo-mark {
-		filter: none;
 	}
 }
 

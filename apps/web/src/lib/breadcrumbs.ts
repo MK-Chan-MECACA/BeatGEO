@@ -60,7 +60,7 @@ const GEO_PAGES = new Set([
 ]);
 
 /** Names are shown as entered; page labels are translated. */
-export function documentTitle(crumbs: Crumb[], t: (message: string) => string, appName = "BeatGEO"): string {
+export function documentTitle(crumbs: Crumb[], t: (message: string) => string, appName = "MarTech MY"): string {
 	return [...crumbs.map((crumb) => (crumb.kind ? crumb.label : t(crumb.label))), appName].join(" · ");
 }
 

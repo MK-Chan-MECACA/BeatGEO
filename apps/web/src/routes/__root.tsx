@@ -42,7 +42,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 		const branding = match.context?.clientConfig?.branding;
 
 		const hasCustomIcon = Boolean(branding?.icon && branding.icon !== DEFAULT_APP_ICON);
-		const appName = branding?.name || "BeatGEO";
+		const appName = branding?.name || "MarTech MY";
 		const themeColor = hasCustomIcon ? "#000000" : BEAT_GEO_THEME_COLOR;
 		const appUrl = branding?.url ? branding.url.replace(/\/$/, "") : undefined;
 
@@ -101,10 +101,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 							// Icons live under /icons/ (not the root) so browsers' default
 							// probes for /favicon.ico and /apple-touch-icon.png 404 when a
 							// custom icon is set instead of picking up BeatGEO assets.
-							{ rel: "icon", type: "image/svg+xml", href: "/icons/beatgeo-icon.svg?v=product" },
-							{ rel: "icon", type: "image/png", sizes: "96x96", href: "/icons/beatgeo-icon-96.png?v=product" },
-							{ rel: "icon", type: "image/x-icon", href: "/icons/favicon.ico?v=product" },
-							{ rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png?v=product" },
+							{ rel: "icon", type: "image/svg+xml", href: "/icons/beatgeo-icon.svg?v=martech" },
+							{ rel: "icon", type: "image/png", sizes: "96x96", href: "/icons/beatgeo-icon-96.png?v=martech" },
+							{ rel: "icon", type: "image/x-icon", href: "/icons/favicon.ico?v=martech" },
+							{ rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png?v=martech" },
 						]),
 			],
 		};

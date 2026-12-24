@@ -63,7 +63,7 @@ function HttpExample({ baseUrl }: { baseUrl: string }) {
 			<h2 className="text-lg font-semibold">{t("HTTP API")}</h2>
 			<CodeBlock code={code} />
 			<p className="text-sm text-muted-foreground">
-				{t("Use this instance's API reference below. A BeatGEO SDK is not published yet.")}
+				{t("Use this instance's API reference below. A MarTech MY SDK is not published yet.")}
 			</p>
 		</section>
 	);
