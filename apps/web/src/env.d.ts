@@ -20,6 +20,8 @@ declare global {
 			readonly BEAT_BROWSER_PROFILE_ID?: string;
 			readonly BEAT_BROWSER_COMMAND?: string;
 			readonly BEAT_BROWSER_ARGS_JSON?: string;
+			readonly BEAT_BROWSER_REMOTE_URL?: string;
+			readonly BEAT_BROWSER_REMOTE_TOKEN?: string;
 
 			readonly BROWSER_RUNNER_TOKEN?: string;
 			readonly JINA_API_KEY?: string;

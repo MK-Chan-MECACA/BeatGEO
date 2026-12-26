@@ -147,6 +147,18 @@ export const ENV_REGISTRY: EnvVarSpec[] = [
 		description: "JSON array of fixed arguments for the BeatBrowser executable.",
 	},
 	{
+		name: "BEAT_BROWSER_REMOTE_URL",
+		scope: "server",
+		requiredBy: "optional",
+		description: "Root HTTPS origin of a BeatBrowser remote adapter (for example behind a Cloudflare Tunnel).",
+	},
+	{
+		name: "BEAT_BROWSER_REMOTE_TOKEN",
+		scope: "server",
+		requiredBy: "optional",
+		description: "Bearer credential for the BeatBrowser remote adapter.",
+	},
+	{
 		name: "ADMIN_API_KEYS",
 		scope: "server",
 		requiredBy: "optional",

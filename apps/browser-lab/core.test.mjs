@@ -267,3 +267,54 @@ test("a different shared bridge is left untouched and returns an actionable comp
 		await rm(root, { recursive: true, force: true });
 	}
 });
+
+test("remote browser adapter posts Bearer-authenticated calls and never retries errors", async () => {
+	const http = await import("node:http");
+	const { createBrowser } = await import("./core.mjs");
+	const received = [];
+	const server = http.createServer(async (req, res) => {
+		let body = "";
+		for await (const chunk of req) body += chunk;
+		received.push({ method: req.method, url: req.url, auth: req.headers.authorization, body: JSON.parse(body) });
+		if (received.length === 1) {
+			res.writeHead(200, { "Content-Type": "application/json" });
+			res.end(JSON.stringify({ content: [{ type: "text", text: '{"profiles":[{"profileId":"p1"}]}' }] }));
+			return;
+		}
+		if (received.length === 2) {
+			res.writeHead(200, { "Content-Type": "application/json" });
+			res.end(JSON.stringify({ isError: true, content: [{ type: "text", text: "[NO_EXTENSION] Offline" }] }));
+			return;
+		}
+		res.writeHead(401, { "Content-Type": "application/json" });
+		res.end(JSON.stringify({ error: "Credential is invalid, revoked or expired." }));
+	});
+	await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+	const { port } = server.address();
+	try {
+		assert.throws(
+			() => createBrowser({ BEAT_BROWSER_REMOTE_URL: "http://example.com", BEAT_BROWSER_REMOTE_TOKEN: "tok" }),
+			/HTTPS/,
+		);
+		assert.throws(
+			() => createBrowser({ BEAT_BROWSER_REMOTE_URL: "https://example.com/mcp", BEAT_BROWSER_REMOTE_TOKEN: "tok" }),
+			/root origin/,
+		);
+		assert.throws(() => createBrowser({ BEAT_BROWSER_REMOTE_URL: `http://127.0.0.1:${port}` }), /TOKEN/);
+		const browser = createBrowser({
+			BEAT_BROWSER_REMOTE_URL: `http://127.0.0.1:${port}`,
+			BEAT_BROWSER_REMOTE_TOKEN: "secret-token",
+		});
+		const ok = await browser("spaces", { action: "profiles" });
+		assert.deepEqual(JSON.parse(ok), { profiles: [{ profileId: "p1" }] });
+		await assert.rejects(() => browser("type", { text: "once" }), /NO_EXTENSION/);
+		await assert.rejects(() => browser("snapshot", { tabId: 1 }), /REMOTE_HTTP_401/);
+		assert.equal(received.length, 3);
+		assert.equal(received[0].method, "POST");
+		assert.equal(received[0].url, "/call");
+		assert.equal(received[0].auth, "Bearer secret-token");
+		assert.deepEqual(received[0].body, { name: "spaces", arguments: { action: "profiles" } });
+	} finally {
+		await new Promise((resolve) => server.close(resolve));
+	}
+});

@@ -86,16 +86,20 @@ try {
 	}
 	start(process.execPath, ["apps/browser-lab/server.mjs"]);
 	// The shared bridge may serve other agents, so it is not stopped with BeatGEO.
-	try {
-		const external = process.env.BEAT_BROWSER_COMMAND;
-		if (!external) assertCompatibleBridge(JSON.parse(readFileSync(path.join(root, "node_modules/@beatapi/beat-browser/package.json"), "utf8")).version);
-		const prefix = external ? JSON.parse(process.env.BEAT_BROWSER_ARGS_JSON || "[]") : ["node_modules/@beatapi/beat-browser/src/cli.js"];
-		if (!Array.isArray(prefix) || !prefix.every((arg) => typeof arg === "string")) throw new Error("Invalid browser CLI arguments.");
-		execFileSync(external || process.execPath, [...prefix, "doctor", "--json"], {
-			cwd: root, timeout: 15000, stdio: "pipe",
-		});
-	} catch (error) {
-		console.log(error.message?.startsWith("[BROWSER_VERSION_MISMATCH]") ? error.message : "Chrome is not connected yet. Load .beat-geo/extension at chrome://extensions, then sign in to ChatGPT in that Chrome profile.");
+	if (process.env.BEAT_BROWSER_REMOTE_URL?.trim()) {
+		console.log("Using remote BeatBrowser adapter.");
+	} else {
+		try {
+			const external = process.env.BEAT_BROWSER_COMMAND;
+			if (!external) assertCompatibleBridge(JSON.parse(readFileSync(path.join(root, "node_modules/@beatapi/beat-browser/package.json"), "utf8")).version);
+			const prefix = external ? JSON.parse(process.env.BEAT_BROWSER_ARGS_JSON || "[]") : ["node_modules/@beatapi/beat-browser/src/cli.js"];
+			if (!Array.isArray(prefix) || !prefix.every((arg) => typeof arg === "string")) throw new Error("Invalid browser CLI arguments.");
+			execFileSync(external || process.execPath, [...prefix, "doctor", "--json"], {
+				cwd: root, timeout: 15000, stdio: "pipe",
+			});
+		} catch (error) {
+			console.log(error.message?.startsWith("[BROWSER_VERSION_MISMATCH]") ? error.message : "Chrome is not connected yet. Load .beat-geo/extension at chrome://extensions, then sign in to ChatGPT in that Chrome profile.");
+		}
 	}
 	// Started directly rather than through `pnpm --filter … exec`, which reports a stopped child as a failure.
 	const web = process.env.BEAT_GEO_WEB_BUILD

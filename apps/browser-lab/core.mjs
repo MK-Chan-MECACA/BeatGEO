@@ -39,7 +39,71 @@ export function parseRows(text) {
 	throw new Error("Browser returned no structured rows; inspect the tab before retrying.");
 }
 
+function parseRemoteOrigin(raw) {
+	let url;
+	try {
+		url = new URL(raw);
+	} catch {
+		throw new Error("BEAT_BROWSER_REMOTE_URL must be a valid root HTTPS URL.");
+	}
+	const loopback = url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]";
+	if (url.protocol !== "https:" && !(url.protocol === "http:" && loopback)) {
+		throw new Error("BEAT_BROWSER_REMOTE_URL must use HTTPS (HTTP is only allowed for loopback tests).");
+	}
+	if (url.username || url.password || url.search || url.hash || url.pathname !== "/") {
+		throw new Error("BEAT_BROWSER_REMOTE_URL must be a root origin without credentials, path, query or hash.");
+	}
+	return url.origin;
+}
+
+function parseRemoteResult(status, ok, raw) {
+	let data = null;
+	try {
+		data = JSON.parse(raw);
+	} catch {
+		/* Non-JSON responses (for example, tunnel HTML errors) are surfaced by status. */
+	}
+	if (!ok) {
+		const message = typeof data?.error === "string" ? data.error : `Remote browser adapter returned HTTP ${status}.`;
+		throw new Error(`[REMOTE_HTTP_${status}] ${message}`);
+	}
+	if (!data || !Array.isArray(data.content)) {
+		throw new Error("Remote browser adapter returned an invalid response.");
+	}
+	const text = data.content
+		.filter((item) => item?.type === "text" && typeof item.text === "string")
+		.map((item) => item.text)
+		.join("\n");
+	if (data.isError) throw new Error(text || "Remote browser tool returned an error.");
+	if (/^\[[A-Z][A-Z_]+\]/m.test(text)) throw new Error(text);
+	return text;
+}
+
+function createRemoteBrowser(rawUrl, rawToken) {
+	const origin = parseRemoteOrigin(rawUrl);
+	const token = (rawToken || "").trim();
+	if (!token || /\s/.test(token)) {
+		throw new Error("BEAT_BROWSER_REMOTE_TOKEN is required when BEAT_BROWSER_REMOTE_URL is set.");
+	}
+	const endpoint = `${origin}/call`;
+	return async (tool, params) => {
+		const response = await fetch(endpoint, {
+			method: "POST",
+			redirect: "error",
+			signal: AbortSignal.timeout(45_000),
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+			body: JSON.stringify({ name: tool, arguments: params ?? {} }),
+		});
+		return parseRemoteResult(response.status, response.ok, await response.text());
+	};
+}
+
 export function createBrowser(env = process.env) {
+	const remoteUrl = env.BEAT_BROWSER_REMOTE_URL?.trim();
+	if (remoteUrl) return createRemoteBrowser(remoteUrl, env.BEAT_BROWSER_REMOTE_TOKEN);
 	const bundled = fileURLToPath(new URL("../../node_modules/@beatapi/beat-browser/src/cli.js", import.meta.url));
 	const useBundle = !env.BEAT_BROWSER_COMMAND && existsSync(bundled);
 	const command = env.BEAT_BROWSER_COMMAND || (useBundle ? process.execPath : "beat-browser");
